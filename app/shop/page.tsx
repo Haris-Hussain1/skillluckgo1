@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
   getProducts,
@@ -9,7 +9,7 @@ import {
 } from "@/lib/woocommerce";
 import ProductCard from "@/components/ProductCard";
 
-export default function Shop() {
+function ShopContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -30,16 +30,10 @@ export default function Shop() {
   // LOAD PRODUCTS
   useEffect(() => {
     async function load() {
-      const params: any = {
-        category,
-        tag,
-        sort,
-      };
-
+      const params: any = { category, tag, sort };
       const data = await getProducts(params);
       setProducts(data);
     }
-
     load();
   }, [category, tag, sort]);
 
@@ -148,7 +142,6 @@ export default function Shop() {
 
         {/* PRODUCTS */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-
           {products.map((p: any) => (
             <ProductCard
               key={p.id}
@@ -160,10 +153,17 @@ export default function Shop() {
               }}
             />
           ))}
-
         </div>
 
       </main>
     </div>
+  );
+}
+
+export default function Shop() {
+  return (
+    <Suspense>
+      <ShopContent />
+    </Suspense>
   );
 }

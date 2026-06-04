@@ -9,13 +9,13 @@ const CS = process.env.WC_CONSUMER_SECRET || "";
 
 export async function GET(
   req: Request,
-  { params }: { params: { path: string[] } }
+  context: { params: Promise<{ path: string[] }> }
 ) {
   try {
     const url = new URL(req.url);
     const searchParams = url.searchParams;
 
-    const path = params.path || [];
+    const { path = [] } = await context.params;
 
     const cacheKey = `${path.join("/")}?${searchParams.toString()}`;
 
