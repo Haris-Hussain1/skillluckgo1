@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* Base theme */
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+/* Body styling */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===============================
+   BALTO BLACK FONT (FIXED)
+================================= */
+@font-face {
+  font-family: "BaltoBlack";
+  src: url("/fonts/fonnts.com-Balto_Black.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+}
+
+/* Apply as utility class */
+.font-balto {
+  font-family: "BaltoBlack", sans-serif;
+  font-weight: 900;
+}
+
+/* Apply ONLY to headings / hero text */
+h1,
+h2,
+h3,
+h4,
+.hero-title,
+.section-title,
+.display-title {
+  font-family: "BaltoBlack", sans-serif;
+  font-weight: 900;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
