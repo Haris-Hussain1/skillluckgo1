@@ -15,7 +15,7 @@ export default function LoginPage() {
     if (!email || !password) return;
 
     try {
-      await login(email, password);
+      await login(email, password); // ✅ FIXED (was object, now correct args)
       router.push("/cart");
     } catch (err) {
       console.error("Login failed:", err);

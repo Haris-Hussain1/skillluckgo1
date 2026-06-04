@@ -18,7 +18,6 @@ export default function Home() {
       transition={{ duration: 0.6 }}
     >
 
-      {/* HERO */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24">
 
         {/* VIDEO BACKGROUND */}
@@ -33,11 +32,10 @@ export default function Home() {
             <source src="/videos/hero.mp4" type="video/mp4" />
           </video>
 
-          {/* DARK OVERLAY */}
           <div className="absolute inset-0 bg-black/60" />
         </div>
 
-        {/* HERO CONTENT */}
+        {/* TEXT */}
         <div className="relative z-10 text-center px-6">
           <h1 className="text-6xl md:text-8xl font-bold">
             BUILT DIFFERENT

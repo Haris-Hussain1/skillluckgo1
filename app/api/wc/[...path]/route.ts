@@ -9,21 +9,18 @@ const CS = process.env.WC_CONSUMER_SECRET || "";
 
 export async function GET(
   req: Request,
-  { params }: { params: Promise<{ path: string[] }> }
+  { params }: { params: { path: string[] } }
 ) {
   try {
-    const { path } = await params;
-
     const url = new URL(req.url);
     const searchParams = url.searchParams;
 
+    const path = params.path || [];
+
     const cacheKey = `${path.join("/")}?${searchParams.toString()}`;
 
-    // CHECK CACHE FIRST
     const cached = getCache(cacheKey);
-    if (cached) {
-      return Response.json(cached);
-    }
+    if (cached) return Response.json(cached);
 
     const targetUrl = new URL(`${BASE_URL}/${path.join("/")}`);
 
@@ -50,7 +47,6 @@ export async function GET(
       );
     }
 
-    // SAVE CACHE (FAST NEXT TIME)
     setCache(cacheKey, data, 60);
 
     return Response.json(data);
