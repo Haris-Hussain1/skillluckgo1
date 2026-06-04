@@ -15,10 +15,10 @@ export default function LoginPage() {
     if (!email || !password) return;
 
     try {
-      await login(email, password); // ✅ FIXED CALL
+      await login(email, password);
       router.push("/cart");
     } catch (err) {
-      console.error("Login failed", err);
+      console.error("Login failed:", err);
     }
   };
 
