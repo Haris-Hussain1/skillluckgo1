@@ -1,3 +1,5 @@
+// DEPRECATED - replaced by WordPress authentication
+
 type User = {
   id: string;
   name: string;

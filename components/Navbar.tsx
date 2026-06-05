@@ -1,125 +1,174 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useAuth } from "@/lib/AuthContext";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { user, logout } = useAuth();
+  const pathname = usePathname();
+
+  const links = [
+    { href: "/", label: "Home" },
+    { href: "/shop", label: "Shop" },
+    { href: "/collections", label: "Collections" },
+    { href: "/about", label: "About" },
+    { href: "/cart", label: "Cart" },
+  ];
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === href : pathname.startsWith(href);
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-black/70 backdrop-blur-md border-b border-white/10">
-
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-
-        {/* LOGO */}
-        <Link href="/" className="text-white font-bold tracking-widest">
-          SKILL LUCK GO
-        </Link>
-
-        {/* DESKTOP MENU */}
-        <nav className="hidden md:flex items-center gap-8 text-gray-300">
-
-          <Link href="/" className="hover:text-white">Home</Link>
-          <Link href="/shop" className="hover:text-white">Shop</Link>
-          <Link href="/collections" className="hover:text-white">Collections</Link>
-          <Link href="/about" className="hover:text-white">About</Link>
-          <Link href="/cart" className="hover:text-white">Cart 🛒</Link>
-
-          {/* MY ORDERS (FIXED LOCATION) */}
-          {user && (
-            <Link href="/my-orders" className="hover:text-white">
-              My Orders
-            </Link>
-          )}
-
-          {!user ? (
-            <>
-              <Link href="/login" className="hover:text-white">Login</Link>
-
-              <Link
-                href="/signup"
-                className="bg-white text-black px-4 py-2 rounded-lg font-semibold"
-              >
-                Sign Up
-              </Link>
-            </>
-          ) : (
-            <>
-              <span className="text-white">{user.name}</span>
-
-              <button
-                onClick={logout}
-                className="text-red-400 hover:text-red-300"
-              >
-                Logout
-              </button>
-            </>
-          )}
-
-        </nav>
-
-        {/* MOBILE BUTTON */}
-        <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden text-white text-2xl"
-        >
-          ☰
-        </button>
-
+    <header className="fixed left-0 top-0 z-50 w-full bg-black text-white">
+      <div className="flex h-8 overflow-hidden bg-[#d93831] text-white">
+        <div className="slg-announcement-track items-center whitespace-nowrap text-xs font-black uppercase tracking-[0.16em]">
+          <span className="px-6">
+            40% OFF ON YOUR FIRST ORDER - LIMITED TIME OFFER - SHOP NOW - 40% OFF ON YOUR FIRST ORDER
+          </span>
+          <span className="px-6">
+            40% OFF ON YOUR FIRST ORDER - LIMITED TIME OFFER - SHOP NOW - 40% OFF ON YOUR FIRST ORDER
+          </span>
+        </div>
       </div>
 
-      {/* MOBILE MENU */}
-      {open && (
-        <motion.div
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: "auto", opacity: 1 }}
-          transition={{ duration: 0.3 }}
-          className="md:hidden bg-black border-t border-white/10"
-        >
+      <div className="bg-black/95 shadow-[0_8px_30px_rgba(0,0,0,0.25)]">
+        <div className="slg-container flex h-[60px] items-center justify-between">
+          <Link
+            href="/"
+            className="text-sm font-black uppercase tracking-[0.28em]"
+          >
+            SKILL LUCK GO
+          </Link>
 
-          <div className="flex flex-col px-6 py-4 gap-4 text-gray-300">
+          <nav className="hidden h-full items-center gap-1 md:flex">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`flex h-full items-center px-4 text-xs font-bold uppercase tracking-[0.16em] transition-colors hover:text-[#d93831] ${
+                  isActive(link.href) ? "text-[#d93831]" : "text-white"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
 
-            <Link href="/" onClick={() => setOpen(false)}>Home</Link>
-            <Link href="/shop" onClick={() => setOpen(false)}>Shop</Link>
-            <Link href="/collections" onClick={() => setOpen(false)}>Collections</Link>
-            <Link href="/about" onClick={() => setOpen(false)}>About</Link>
-            <Link href="/cart" onClick={() => setOpen(false)}>Cart 🛒</Link>
-
-            {/* MY ORDERS (MOBILE FIXED) */}
             {user && (
-              <Link href="/my-orders" onClick={() => setOpen(false)}>
+              <Link
+                href="/my-orders"
+                className={`flex h-full items-center px-4 text-xs font-bold uppercase tracking-[0.16em] transition-colors hover:text-[#d93831] ${
+                  isActive("/my-orders") ? "text-[#d93831]" : "text-white"
+                }`}
+              >
                 My Orders
               </Link>
             )}
 
             {!user ? (
               <>
-                <Link href="/login" onClick={() => setOpen(false)}>Login</Link>
-                <Link href="/signup" onClick={() => setOpen(false)}>Sign Up</Link>
+                <Link
+                  href="/login"
+                  className="flex h-full items-center px-4 text-xs font-bold uppercase tracking-[0.16em] transition-colors hover:text-[#d93831]"
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/signup"
+                  className="slg-btn slg-btn-navy px-4 py-3 text-xs font-black uppercase tracking-[0.16em]"
+                >
+                  Sign Up
+                </Link>
               </>
             ) : (
               <>
-                <span className="text-white">{user.name}</span>
-
+                <span className="flex h-full items-center px-4 text-xs font-bold uppercase tracking-[0.16em]">
+                  {user.name}
+                </span>
                 <button
-                  onClick={() => {
-                    logout();
-                    setOpen(false);
-                  }}
-                  className="text-left text-red-400"
+                  onClick={logout}
+                  className="slg-btn px-4 py-3 text-xs font-black uppercase tracking-[0.16em] text-[#d93831] hover:bg-[#d93831] hover:text-white"
                 >
                   Logout
                 </button>
               </>
             )}
+          </nav>
 
+          <button
+            onClick={() => setOpen(!open)}
+            className="slg-btn border border-white/30 px-4 py-3 text-xs font-black uppercase tracking-[0.18em] md:hidden"
+            aria-label="Toggle navigation"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div className="bg-black shadow-[0_12px_30px_rgba(0,0,0,0.35)] md:hidden">
+          <div className="slg-container flex flex-col py-4">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className={`py-3 text-sm font-bold uppercase tracking-[0.16em] ${
+                  isActive(link.href) ? "text-[#d93831]" : "text-white"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+
+            {user && (
+              <Link
+                href="/my-orders"
+                onClick={() => setOpen(false)}
+                className="py-3 text-sm font-bold uppercase tracking-[0.16em]"
+              >
+                My Orders
+              </Link>
+            )}
+
+            {!user ? (
+              <>
+                <Link
+                  href="/login"
+                  onClick={() => setOpen(false)}
+                  className="py-3 text-sm font-bold uppercase tracking-[0.16em]"
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/signup"
+                  onClick={() => setOpen(false)}
+                  className="slg-btn slg-btn-navy mt-4 px-4 py-3 text-center text-sm font-black uppercase tracking-[0.16em]"
+                >
+                  Sign Up
+                </Link>
+              </>
+            ) : (
+              <>
+                <span className="py-3 text-sm font-bold uppercase tracking-[0.16em]">
+                  {user.name}
+                </span>
+                <button
+                  onClick={() => {
+                    logout();
+                    setOpen(false);
+                  }}
+                  className="slg-btn justify-start py-3 text-left text-sm font-black uppercase tracking-[0.16em] text-[#d93831]"
+                >
+                  Logout
+                </button>
+              </>
+            )}
           </div>
-        </motion.div>
+        </div>
       )}
-
     </header>
   );
 }

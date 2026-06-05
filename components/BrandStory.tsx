@@ -1,30 +1,22 @@
 export default function BrandStory() {
-  const src =
-    typeof "https://images.unsplash.com/photo-1520975682031-a9cefbfb70b6" ===
-    "string"
-      ? "https://images.unsplash.com/photo-1520975682031-a9cefbfb70b6"
-      : null;
-
   return (
-    <section className="max-w-7xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-10 items-center">
-      <div>
-        <h2 className="text-4xl font-bold mb-6">Our Philosophy</h2>
+    <section className="bg-black text-white">
+      <div className="slg-container slg-section grid gap-8 md:grid-cols-[1fr_1.2fr] md:items-end">
+        <div>
+          <p className="mb-4 text-xs font-black uppercase tracking-[0.24em] text-[#d93831]">
+            Our Standard
+          </p>
+          <h2 className="text-3xl font-black uppercase tracking-[0.06em] md:text-5xl">
+            Discipline In Every Layer
+          </h2>
+        </div>
 
-        <p className="text-gray-400 leading-relaxed">
-          Skill Luck Go is built for those who don’t follow trends — they create them.
-          Every piece represents discipline, identity, and fearless ambition.
-        </p>
+        <div className="pl-0 md:pl-6">
+          <p className="text-sm font-medium leading-7 text-[#737373] md:text-base">
+            Skill Luck Go is built for people who move with intent. The visual system keeps the shop direct, athletic, and high contrast so the products remain the focus.
+          </p>
+        </div>
       </div>
-
-      {src ? (
-        <img
-          src={src}
-          className="w-full h-[400px] object-cover"
-          alt="Brand Story"
-        />
-      ) : (
-        <div className="w-full h-[400px] bg-gray-800" />
-      )}
     </section>
   );
 }

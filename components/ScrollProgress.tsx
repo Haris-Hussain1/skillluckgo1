@@ -20,9 +20,9 @@ export default function ScrollProgress() {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 w-full h-[3px] z-[9999] bg-transparent">
+    <div className="fixed left-0 top-0 z-[9999] h-[3px] w-full bg-transparent">
       <div
-        className="h-full bg-white transition-all duration-150"
+        className="h-full bg-[#d93831] transition-all duration-150"
         style={{ width: `${width}%` }}
       />
     </div>

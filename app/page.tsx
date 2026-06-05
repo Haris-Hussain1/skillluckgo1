@@ -4,10 +4,7 @@ import { motion } from "framer-motion";
 
 import ProductGrid from "@/components/ProductGrid";
 import CategorySection from "@/components/CategorySection";
-import BrandBanner from "@/components/BrandBanner";
-import BrandStory from "@/components/BrandStory";
 import CollectionShowcase from "@/components/CollectionShowcase";
-import LuxuryBanner from "@/components/LuxuryBanner";
 
 export default function Home() {
   return (
@@ -17,10 +14,7 @@ export default function Home() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6 }}
     >
-
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24">
-
-        {/* VIDEO BACKGROUND */}
+      <section className="relative flex min-h-screen items-center overflow-hidden pt-[92px]">
         <div className="absolute inset-0">
           <video
             autoPlay
@@ -35,26 +29,38 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/60" />
         </div>
 
-        {/* TEXT */}
-        <div className="relative z-10 text-center px-6">
-          <h1 className="text-6xl md:text-8xl font-bold">
+        <div className="slg-container relative z-10 py-24">
+          <p className="mb-4 text-xs font-black uppercase tracking-[0.24em] text-[#d93831]">
+            Skill Luck Go
+          </p>
+          <h1 className="hero-title max-w-4xl text-5xl font-black uppercase leading-none tracking-normal md:text-7xl lg:text-8xl">
             BUILT DIFFERENT
           </h1>
 
-          <p className="mt-6 text-gray-300">
-            Premium streetwear for modern warriors.
+          <p className="mt-6 max-w-xl text-base font-semibold leading-7 text-white md:text-lg">
+            Premium streetwear cut with vintage sportswear discipline, built for training days and city nights.
           </p>
-        </div>
 
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a
+              href="#featured-gear"
+              className="slg-btn slg-btn-red px-6 py-3 text-center text-xs font-black uppercase tracking-[0.16em]"
+            >
+              Shop Gear
+            </a>
+            <a
+              href="/collections"
+              className="slg-btn slg-btn-navy px-6 py-3 text-center text-xs font-black uppercase tracking-[0.16em]"
+            >
+              View Collections
+            </a>
+          </div>
+        </div>
       </section>
 
       <CategorySection />
       <ProductGrid />
       <CollectionShowcase />
-      <LuxuryBanner />
-      <BrandBanner />
-      <BrandStory />
-
     </motion.main>
   );
 }

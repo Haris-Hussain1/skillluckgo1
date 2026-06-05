@@ -10,8 +10,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className="bg-black text-white font-balto">
+    <html lang="en" data-scroll-behavior="smooth">
+      <body className="bg-black text-white">
 
         <AuthProvider>
           <ScrollProgress />

@@ -1,48 +1,37 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function LuxuryBanner() {
   return (
-    <section className="w-full grid md:grid-cols-2 bg-black text-white">
-
-      {/* LEFT CONTENT */}
-      <div className="flex items-center justify-center p-16 bg-white text-black">
-
-        <div className="max-w-md">
-
-          <p className="uppercase tracking-[0.3em] text-sm mb-4">
-            Limited Edition
-          </p>
-
-          <h2 className="text-5xl font-bold mb-6 leading-tight">
-            Built For Warriors
-          </h2>
-
-          <p className="text-zinc-700 mb-8">
-            Premium craftsmanship. Limited quantities. No compromises.
-            Designed for those who move differently.
-          </p>
-
-          <button className="bg-black text-white px-8 py-4 hover:opacity-80 transition">
-            EXPLORE
-          </button>
-
+    <section className="bg-black text-white">
+      <div className="grid md:grid-cols-2">
+        <div className="flex min-h-[420px] items-center p-8 md:p-16">
+          <div className="max-w-lg">
+            <p className="mb-4 text-xs font-black uppercase tracking-[0.24em] text-[#d93831]">
+              Limited edition
+            </p>
+            <h2 className="text-4xl font-black uppercase leading-tight tracking-[0.04em] md:text-6xl">
+              Built For Daily Victory
+            </h2>
+            <p className="mt-6 text-sm font-medium leading-7 text-[#737373] md:text-base">
+              Sharp silhouettes, heavyweight contrast, and functional layers for the uniform you reach for first.
+            </p>
+            <Link
+              href="/shop"
+              className="slg-btn slg-btn-light mt-8 px-6 py-3 text-xs font-black uppercase tracking-[0.16em]"
+            >
+              Explore Shop
+            </Link>
+          </div>
         </div>
 
+        <div className="grid min-h-[420px] grid-cols-2">
+          <div className="bg-[#232d64]" />
+          <div className="grid grid-rows-2">
+            <div className="bg-white" />
+            <div className="bg-[#d93831]" />
+          </div>
+        </div>
       </div>
-
-      {/* RIGHT IMAGE (FIXED) */}
-      <div className="relative h-[500px] md:h-auto">
-
-        <Image
-          src="https://images.unsplash.com/photo-1507679799987-c73779587ccf"
-          alt="Luxury"
-          fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover"
-        />
-
-      </div>
-
     </section>
   );
 }

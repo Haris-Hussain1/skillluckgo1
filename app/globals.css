@@ -1,50 +1,173 @@
 @import "tailwindcss";
 
-/* Base theme */
 :root {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --background: #000000;
+  --foreground: #ffffff;
+  --champion-red: #d93831;
+  --champion-navy: #232d64;
+  --border-grey: #e5e7eb;
+  --light-grey: #f5f5f5;
+  --dark-grey: #737373;
 }
 
-/* Body styling */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Inter, Arial, Helvetica, sans-serif;
   overflow-x: hidden;
   margin: 0;
   padding: 0;
 }
 
-/* ===============================
-   BALTO BLACK FONT (FIXED)
-================================= */
 @font-face {
   font-family: "BaltoBlack";
-  src: url("/fonts/fonnts.com-Balto_Black.otf") format("opentype");
+  src: url("/fonts/Balto-Black.otf") format("opentype");
   font-weight: 900;
   font-style: normal;
 }
 
-/* Apply as utility class */
 .font-balto {
-  font-family: "BaltoBlack", sans-serif;
+  font-family: Inter, Arial, Helvetica, sans-serif;
   font-weight: 900;
 }
 
-/* Apply ONLY to headings / hero text */
-h1,
-h2,
-h3,
-h4,
-.hero-title,
-.section-title,
-.display-title {
-  font-family: "BaltoBlack", sans-serif;
+.hero-title {
+  font-family: Montserrat, Inter, Arial, Helvetica, sans-serif;
   font-weight: 900;
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+button,
+input,
+select,
+textarea {
+  border-radius: 0;
+  font: inherit;
+}
+
+::selection {
+  background: var(--champion-red);
+  color: var(--foreground);
+}
+
+.slg-container {
+  width: min(100% - 32px, 1280px);
+  margin-inline: auto;
+}
+
+.slg-section {
+  padding-block: 64px;
+}
+
+.slg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  border-radius: 0;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease;
+}
+
+.slg-btn:hover:not(:disabled) {
+  transform: scale(1.025);
+}
+
+.slg-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.slg-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.68;
+}
+
+.slg-btn-dark {
+  border: 1px solid #000000;
+  background: #000000;
+  color: #ffffff;
+}
+
+.slg-btn-dark:hover:not(:disabled) {
+  border-color: #d93831;
+  background: #d93831;
+}
+
+.slg-btn-red {
+  border: 1px solid #d93831;
+  background: #d93831;
+  color: #ffffff;
+}
+
+.slg-btn-red:hover:not(:disabled) {
+  border-color: #000000;
+  background: #000000;
+}
+
+.slg-btn-navy {
+  border: 1px solid #232d64;
+  background: #232d64;
+  color: #ffffff;
+}
+
+.slg-btn-navy:hover:not(:disabled) {
+  border-color: #d93831;
+  background: #d93831;
+}
+
+.slg-btn-light {
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  color: #000000;
+}
+
+.slg-btn-light:hover:not(:disabled) {
+  border-color: #d93831;
+  background: #d93831;
+  color: #ffffff;
+}
+
+.slg-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 999px;
+  animation: slg-spin 700ms linear infinite;
+}
+
+.slg-announcement-track {
+  display: inline-flex;
+  min-width: max-content;
+  animation: slg-marquee 22s linear infinite;
+}
+
+@keyframes slg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slg-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 768px) {
+  .slg-section {
+    padding-block: 96px;
+  }
 }

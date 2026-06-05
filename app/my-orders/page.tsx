@@ -46,91 +46,81 @@ export default function MyOrdersPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-white">
+      <div className="flex min-h-screen items-center justify-center bg-black px-6 pt-[92px] text-center text-sm font-black uppercase tracking-[0.16em] text-white">
         Please login to view your orders.
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-black text-white px-6 py-12">
-      {/* HEADER */}
-      <div className="max-w-5xl mx-auto mb-10">
-        <h1 className="text-4xl font-bold">My Orders</h1>
-
-        <p className="text-gray-400 mt-2">
-          Track your purchases and order history
-        </p>
+    <div className="min-h-screen bg-white pt-[92px] text-black">
+      <div className="bg-black text-white">
+        <div className="slg-container py-12">
+          <p className="mb-3 text-xs font-black uppercase tracking-[0.24em] text-[#d93831]">
+            Account
+          </p>
+          <h1 className="text-4xl font-black uppercase tracking-[0.06em] md:text-6xl">
+            My Orders
+          </h1>
+          <p className="mt-4 text-sm font-medium leading-6 text-[#737373]">
+            Track your purchases and order history.
+          </p>
+        </div>
       </div>
 
-      {/* CONTENT */}
-      <div className="max-w-5xl mx-auto">
+      <div className="slg-container py-8">
         {loading ? (
-          <div className="text-gray-400">
-            Loading orders...
+          <div className="space-y-4">
+            {Array.from({ length: 3 }).map((_, index) => (
+              <div key={index} className="bg-white p-6 shadow-sm">
+                <div className="mb-6 h-5 w-36 bg-[#f5f5f5]" />
+                <div className="h-4 w-48 bg-[#f5f5f5]" />
+              </div>
+            ))}
           </div>
         ) : orders.length === 0 ? (
-          <div className="text-gray-400">
+          <div className="bg-[#f5f5f5] p-8 text-sm font-bold uppercase tracking-[0.12em] text-[#737373] shadow-sm">
             No orders found yet.
           </div>
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-4">
             {orders.map((order: any) => (
               <div
                 key={order.id}
-                className="border border-white/10 bg-zinc-900/40 rounded-xl p-6 hover:border-white/20 transition"
+                className="bg-white p-6 shadow-sm transition-transform hover:-translate-y-1"
               >
-                {/* TOP ROW */}
-                <div className="flex justify-between items-center mb-4">
-                  <h2 className="text-lg font-semibold">
+                <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <h2 className="text-lg font-black uppercase tracking-[0.08em]">
                     Order #{order.id}
                   </h2>
 
-                  <span
-                    className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                      order.status === "completed"
-                        ? "bg-green-500/20 text-green-400"
-                        : order.status === "processing"
-                        ? "bg-yellow-500/20 text-yellow-400"
-                        : "bg-gray-500/20 text-gray-300"
-                    }`}
-                  >
+                  <span className="w-fit border border-black px-3 py-1 text-xs font-black uppercase tracking-[0.12em] text-[#232d64]">
                     {order.status}
                   </span>
                 </div>
 
-                {/* ORDER META */}
-                <div className="text-sm text-gray-400 space-y-1">
+                <div className="space-y-2 text-sm font-bold uppercase tracking-[0.08em] text-[#737373]">
                   <p>
                     Total:{" "}
-                    <span className="text-white font-semibold">
-                      ${order.total}
-                    </span>
+                    <span className="text-black">${order.total}</span>
                   </p>
 
-                  <p>
-                    Date:{" "}
-                    {new Date(order.date_created).toLocaleDateString()}
-                  </p>
+                  <p>Date: {new Date(order.date_created).toLocaleDateString()}</p>
                 </div>
 
-                {/* ITEMS */}
-                <div className="mt-4 border-t border-white/10 pt-4">
-                  <p className="text-gray-400 mb-2 text-sm">
-                    Items:
+                <div className="mt-4 pt-2">
+                  <p className="mb-2 text-xs font-black uppercase tracking-[0.16em] text-[#d93831]">
+                    Items
                   </p>
 
                   <div className="space-y-1">
                     {order.line_items?.map((item: any) => (
                       <div
                         key={item.id}
-                        className="text-sm text-gray-300 flex justify-between"
+                        className="flex justify-between gap-4 text-sm font-medium text-[#737373]"
                       >
-                        <span>• {item.name}</span>
-
-                        <span className="text-gray-500">
-                          × {item.quantity}
-                        </span>
+                        <span>{item.name}</span>
+                        <span>x {item.quantity}</span>
                       </div>
                     ))}
                   </div>
